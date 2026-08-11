@@ -1,0 +1,7 @@
+config-version: 1
+
+war-duration-minutes: 1440
+war-score-per-kill: 10
+war-reward-currency: coins
+war-reward-amount: 1000
+max-members: 10

@@ -1,0 +1,25 @@
+config-version: 1
+
+salary-interval-minutes: 30
+
+jobs:
+  miner:
+    title: 'Miner'
+    base-salary: 50
+    salary-growth: 1.1
+    currency: coins
+    xp-per-action: 10
+    actions:
+      - STONE
+      - COAL_ORE
+      - IRON_ORE
+  farmer:
+    title: 'Farmer'
+    base-salary: 30
+    salary-growth: 1.05
+    currency: coins
+    xp-per-action: 8
+    actions:
+      - WHEAT
+      - CARROTS
+      - POTATOES

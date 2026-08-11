@@ -1,0 +1,13 @@
+config-version: 1
+
+database:
+  type: sqlite
+  file: data.db
+  host: localhost
+  port: 3306
+  name: astracore
+  user: root
+  password: ''
+
+locale: ru
+cache-flush-seconds: 60

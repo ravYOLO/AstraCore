@@ -1,0 +1,90 @@
+name: AstraCore
+version: 0.1.0
+main: com.astra.core.AstraCorePlugin
+api-version: '1.16'
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  astra:
+    description: AstraCore admin command
+    usage: /astra <version|modules|reload>
+    permission: astra.admin
+  balance:
+    description: Check your balance
+    usage: /balance [player]
+    permission: astra.economy.command.balance
+  bal:
+    description: Check a specific currency balance
+    usage: /bal <currency> [player]
+    permission: astra.economy.command.balance
+  pay:
+    description: Pay another player
+    usage: /pay <player> <amount> [currency]
+    permission: astra.economy.command.pay
+  baltop:
+    description: View the richest players
+    usage: /baltop [page]
+    permission: astra.economy.command.baltop
+  eco:
+    description: Admin economy management
+    usage: /eco <give|take|set|reset|log> ...
+    permission: astra.economy.admin
+  clan:
+    description: Clan management
+    usage: /clan <create|invite|join|leave|info|chat|deposit|withdraw|war|alliance|kick|disband>
+    permission: astra.clan
+  claim:
+    description: Chunk claiming
+    usage: /claim <claim|unclaim|trust|untrust|flags|info>
+    permission: astra.claim
+  quest:
+    description: Quest management
+    usage: /quest <list|info>
+    permission: astra.quest
+  job:
+    description: Job management
+    usage: /job <list|join|leave|info>
+    permission: astra.job
+  ah:
+    description: Auction house
+    usage: /ah <sell <price> [currency]|browse>
+    permission: astra.ah
+  audit:
+    description: Audit log viewer
+    usage: /audit <player> [module]
+    permission: astra.admin
+
+permissions:
+  astra.admin:
+    description: AstraCore administration
+    default: op
+  astra.economy.command.balance:
+    description: Allows checking balances
+    default: true
+  astra.economy.command.pay:
+    description: Allows paying other players
+    default: true
+  astra.economy.command.baltop:
+    description: Allows viewing the balance top
+    default: true
+  astra.economy.admin:
+    description: Access to all economy admin commands
+    default: op
+  astra.economy.currency.gems:
+    description: Allows using the gems currency
+    default: op
+  astra.clan:
+    description: Allows using clans
+    default: true
+  astra.claim:
+    description: Allows claiming chunks
+    default: true
+  astra.quest:
+    description: Allows doing quests
+    default: true
+  astra.job:
+    description: Allows working jobs
+    default: true
+  astra.ah:
+    description: Allows using the auction house
+    default: true

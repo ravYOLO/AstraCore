@@ -1,0 +1,17 @@
+config-version: 1
+
+currencies:
+  coins:
+    display-name: '&6Coins'
+    symbol: '&6$'
+    default-balance: 100
+    permission: 'none'
+    default: true
+  gems:
+    display-name: '&bGems'
+    symbol: '&b◆'
+    default-balance: 0
+    permission: 'astra.economy.currency.gems'
+    default: false
+
+transaction-log-size: 50

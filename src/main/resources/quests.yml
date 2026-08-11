@@ -1,0 +1,35 @@
+config-version: 1
+
+daily-reset: true
+
+quests:
+  miner-1:
+    title: 'Stone Miner'
+    type: BREAK
+    material: STONE
+    amount: 64
+    rewards:
+      coins: 500
+    chain: miner-2
+  miner-2:
+    title: 'Iron Hunter'
+    type: BREAK
+    material: IRON_ORE
+    amount: 32
+    rewards:
+      coins: 1000
+      gems: 5
+  butcher-1:
+    title: 'Butcher'
+    type: KILL
+    entity: PIG
+    amount: 10
+    rewards:
+      coins: 300
+  builder-1:
+    title: 'Crafting Master'
+    type: CRAFT
+    material: STONE_BRICKS
+    amount: 32
+    rewards:
+      coins: 400

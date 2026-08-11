@@ -1,0 +1,10 @@
+config-version: 1
+
+rent-price: 100
+rent-currency: coins
+rent-period-days: 7
+default-flags:
+  mobs: true
+  explosions: true
+  pvp: true
+  fire: true
