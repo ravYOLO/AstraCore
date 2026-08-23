@@ -1,6 +1,5 @@
 package com.astra.core.module.claims;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -14,7 +13,7 @@ public class ChunkClaim {
     private final int clanId;
     private double price;
     private long expiresAt;
-    private final Map<String, Boolean> flags = new HashMap<String, Boolean>();
+    private final Map<String, Boolean> flags = new ConcurrentHashMap<String, Boolean>();
     private final Set<UUID> trusted = ConcurrentHashMap.newKeySet();
 
     public ChunkClaim(String world, int chunkX, int chunkZ, int clanId, double price, long expiresAt) {

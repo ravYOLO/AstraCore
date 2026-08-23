@@ -70,13 +70,16 @@ public class AuctionCommand implements CommandExecutor {
             return;
         }
         held.setAmount(held.getAmount() - 1);
+        if (held.getAmount() <= 0) {
+            player.getInventory().setItemInMainHand(null);
+        }
         plugin.getMessageManager().send(player, "ah-sold",
                 "price", com.astra.core.module.clans.Format.number(price),
                 "currency", currency);
     }
 
     private void browse(Player player) {
-        List<Auction> auctions = manager().getActive();
+        final List<Auction> auctions = manager().getActive();
         List<ItemStack> items = new ArrayList<ItemStack>();
         for (Auction auction : auctions) {
             ItemStack item = auction.getItem();
@@ -97,11 +100,10 @@ public class AuctionCommand implements CommandExecutor {
                 new com.astra.core.core.gui.GuiFactory.ClickHandler() {
                     @Override
                     public void onClick(Player clicker, int index, org.bukkit.event.inventory.InventoryClickEvent event) {
-                        List<Auction> active = manager().getActive();
-                        if (index < 0 || index >= active.size()) {
+                        if (index < 0 || index >= auctions.size()) {
                             return;
                         }
-                        Auction auction = active.get(index);
+                        Auction auction = auctions.get(index);
                         if (auction.getSellerUuid().equals(clicker.getUniqueId())) {
                             return;
                         }

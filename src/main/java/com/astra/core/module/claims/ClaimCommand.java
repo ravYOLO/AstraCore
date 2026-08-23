@@ -60,7 +60,8 @@ public class ClaimCommand implements CommandExecutor {
         Chunk chunk = player.getLocation().getChunk();
         ChunkClaim existing = manager().getClaim(chunk);
         if (existing != null) {
-            plugin.getMessageManager().send(player, "claim-foreign", "tag", clans().getClan(existing.getClanId()).getName());
+            Clan owner = clans().getClan(existing.getClanId());
+            plugin.getMessageManager().send(player, "claim-foreign", "tag", owner == null ? "?" : owner.getName());
             return;
         }
         double price = plugin.getConfigManager().get("claims").getConfig().getDouble("rent-price", 100);

@@ -4,6 +4,7 @@ import com.astra.core.AstraCorePlugin;
 import com.astra.core.core.cache.CacheManager;
 import com.astra.core.module.clans.Clan;
 import org.bukkit.Chunk;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -66,8 +67,11 @@ public class ClaimManager {
 
     public ChunkClaim claimChunk(Chunk chunk, Clan clan, double price, long expiresAt) {
         ChunkClaim claim = new ChunkClaim(chunk.getWorld().getName(), chunk.getX(), chunk.getZ(), clan.getId(), price, expiresAt);
-        for (String flag : plugin.getConfigManager().get("claims").getConfig().getConfigurationSection("default-flags").getKeys(false)) {
-            claim.setFlag(flag, plugin.getConfigManager().get("claims").getConfig().getConfigurationSection("default-flags").getBoolean(flag, true));
+        ConfigurationSection defaults = plugin.getConfigManager().get("claims").getConfig().getConfigurationSection("default-flags");
+        if (defaults != null) {
+            for (String flag : defaults.getKeys(false)) {
+                claim.setFlag(flag, defaults.getBoolean(flag, true));
+            }
         }
         claims.put(claim.getKey(), claim);
         save(claim);

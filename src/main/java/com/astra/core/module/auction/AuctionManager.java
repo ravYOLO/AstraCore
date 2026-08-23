@@ -17,6 +17,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public class AuctionManager {
@@ -90,8 +91,22 @@ public class AuctionManager {
     }
 
     public boolean buyout(Player buyer, Auction auction) {
+        if (auctions.get(auction.getId()) == null) {
+            return false;
+        }
         EconomyService economy = economy();
         double amount = auction.getBid() > 0 ? auction.getBid() : auction.getPrice();
+        if (!economy.withdraw(buyer.getUniqueId(), auction.getCurrency(), amount, true)) {
+            return false;
+        }
+        ItemStack item = auction.getItem();
+        if (item != null) {
+            Map<Integer, ItemStack> leftover = buyer.getInventory().addItem(item);
+            if (!leftover.isEmpty()) {
+                economy.deposit(buyer.getUniqueId(), auction.getCurrency(), amount, true);
+                return false;
+            }
+        }
         if (auction.getBidderUuid() != null && !auction.getBidderUuid().equals(buyer.getUniqueId())) {
             Player oldBidder = Bukkit.getPlayer(auction.getBidderUuid());
             if (oldBidder != null) {
@@ -99,14 +114,7 @@ public class AuctionManager {
                 plugin.getMessageManager().send(oldBidder, "ah-outbid", "amount", com.astra.core.module.clans.Format.number(auction.getBid()));
             }
         }
-        if (!economy.withdraw(buyer.getUniqueId(), auction.getCurrency(), amount, true)) {
-            return false;
-        }
         economy.deposit(auction.getSellerUuid(), auction.getCurrency(), amount, true);
-        ItemStack item = auction.getItem();
-        if (item != null) {
-            buyer.getInventory().addItem(item);
-        }
         Player seller = Bukkit.getPlayer(auction.getSellerUuid());
         if (seller != null) {
             plugin.getMessageManager().send(seller, "ah-sold-notify", "amount", com.astra.core.module.clans.Format.number(amount), "currency", auction.getCurrency());
@@ -143,7 +151,10 @@ public class AuctionManager {
         if (seller != null) {
             ItemStack item = auction.getItem();
             if (item != null) {
-                seller.getInventory().addItem(item);
+                Map<Integer, ItemStack> leftover = seller.getInventory().addItem(item);
+                if (!leftover.isEmpty()) {
+                    seller.getWorld().dropItemNaturally(seller.getLocation(), leftover.get(0));
+                }
             }
             plugin.getMessageManager().send(seller, "ah-returned");
         }

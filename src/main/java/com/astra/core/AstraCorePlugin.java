@@ -34,7 +34,8 @@ public class AstraCorePlugin extends JavaPlugin {
         saveDefaultConfig();
         configManager = new ConfigManager(this);
         configManager.register("core", "config.yml");
-        database = new Database(this, getConfig().getConfigurationSection("database"));
+        org.bukkit.configuration.ConfigurationSection dbConfig = getConfig().getConfigurationSection("database");
+        database = new Database(this, dbConfig == null ? getConfig() : dbConfig);
         schemaMigrator = new SchemaMigrator(this, database);
         moduleManager = new ModuleManager(this);
         cacheManager = new CacheManager();

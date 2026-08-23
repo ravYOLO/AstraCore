@@ -36,7 +36,7 @@ public class QuestManager {
         for (String id : section.getKeys(false)) {
             ConfigurationSection q = section.getConfigurationSection(id);
             String title = q.getString("title", id);
-            Quest.Type type = Quest.Type.valueOf(q.getString("type", "BREAK"));
+            Quest.Type type = parseType(q.getString("type", "BREAK"));
             String target = q.getString("material", q.getString("entity", ""));
             int amount = q.getInt("amount", 1);
             Map<String, Double> rewards = new LinkedHashMap<String, Double>();
@@ -53,6 +53,14 @@ public class QuestManager {
 
     public void reload() {
         loadQuests();
+    }
+
+    private Quest.Type parseType(String raw) {
+        try {
+            return Quest.Type.valueOf(raw.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return Quest.Type.BREAK;
+        }
     }
 
     public Map<String, Quest> getQuests() {
@@ -78,7 +86,7 @@ public class QuestManager {
                 progress = new QuestProgress(quest.getId(), 0, 0, resetAt);
                 playerProgress.put(quest.getId(), progress);
             }
-            if (progress.getCompletedAt() != 0 && progress.getCompletedAt() > progress.getResetAt()) {
+            if (progress.getCompletedAt() != 0 && System.currentTimeMillis() < progress.getResetAt()) {
                 continue;
             }
             int newProgress = progress.getProgress() + delta;
